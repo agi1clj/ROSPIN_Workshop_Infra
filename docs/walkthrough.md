@@ -8,7 +8,7 @@ You take one app through the normal software lifecycle. Every step has a tag:
 |---|---|
 | Time | 60 to 75 minutes (about 12 minutes of it is waiting for machines). Install the tools the day before. |
 | You need | GitHub account, Azure for Students subscription, a laptop with 8 GB RAM and 15 GB free disk |
-| Windows | Run every command in **Git Bash** (it comes with Git for Windows). Do not use PowerShell. |
+| Windows | **Recommended: WSL2 with Ubuntu.** Open the Ubuntu app and run every command there (it behaves like Mac and Linux). Git Bash also works. Do not use PowerShell. |
 | Cost | Low. The container registry costs about 4.6 EUR per month (0.15 EUR per day, Azure list price), even when nobody uses the app. Container Apps bills per use, with a free grant. **Run the clean-up step the same day you finish.** |
 
 ## Before you start (do this the day before, about 30 minutes)
@@ -24,7 +24,9 @@ Tick each box.
 - [ ] Terraform 1.14 or newer: <https://developer.hashicorp.com/terraform/install>
 - [ ] An AI coding agent for step 8 (optional, a manual way exists): Claude Code, Gemini CLI, Codex or Copilot
 
-After you install, **close Git Bash and open a new one**. Start Docker Desktop and wait until it says "running". Then check each tool. Each command must print a version:
+**Windows with WSL2 (recommended):** install WSL2 and Ubuntu first, then install the tools **inside Ubuntu** with the Linux instructions on the official pages below (Azure CLI, GitHub CLI, Terraform, Git). In Docker Desktop turn on *Settings, Resources, WSL integration* for Ubuntu. Keep your repositories in the Ubuntu home folder (`~/rospin`), not under `/mnt/c`. **Windows with Git Bash:** install the Windows versions of the tools.
+
+After you install, **close the terminal and open a new one**. Start Docker Desktop and wait until it says "running". Then check each tool. Each command must print a version:
 
 ```bash
 git --version

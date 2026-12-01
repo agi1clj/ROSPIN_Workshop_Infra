@@ -7,6 +7,11 @@ set -euo pipefail
 # Git Bash on Windows rewrites arguments such as /subscriptions/<id>; keep paths as they are.
 export MSYS_NO_PATHCONV=1
 
+# The Windows Azure CLI and Terraform end every output line with \r\n. Strip the \r so a value
+# captured with $(...) never carries a hidden carriage return. Does nothing on Linux, macOS and WSL.
+az() { command az "$@" | tr -d '\r'; }
+terraform() { command terraform "$@" | tr -d '\r'; }
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly REPO_ROOT
 readonly TF_DIR="$REPO_ROOT/terraform/environments/dev"
