@@ -51,6 +51,7 @@ terraform/environments/dev/              root module, state in Azure Storage
 terraform/modules/container-registry/    ACR
 terraform/modules/container-apps/        environment, identity, backend and frontend apps
 .github/workflows/terraform.yml          fmt, validate, test; manual plan + apply
+scripts/submission.sh                    writes SUBMISSION.txt (team, repos, live URLs)
 scripts/cleanup.sh                       teardown
 docs/                                    walkthrough, architecture, AI setup
 ```

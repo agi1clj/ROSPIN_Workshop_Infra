@@ -262,17 +262,34 @@ terraform plan
 
 ## Step 9 - SUBMIT
 
-Send your instructor one message with:
+**You are here:** `~/rospin/<team>-rospin-infra`.
 
-1. Team code and member names.
-2. Link to your Apps repo and your Infra repo.
-3. The live **frontend URL** and **backend URL** (`<backend_url>/docs`).
-4. A link to one green *Actions* run of `terraform`, `backend` and `frontend` (copy the link from the address bar).
-5. One sentence: what did your AI agent change?
+One text file is your deliverable. A script fills in most of it for you:
+
+```bash
+./scripts/submission.sh
+```
+
+**Success:** it prints `Written: .../SUBMISSION.txt`. Open the file in a text editor and fill in the lines that start with `<`:
+
+1. **Team name** and **members** (name and GitHub user).
+2. The one sentence about what your AI agent changed.
+
+The script already wrote your team code, the two repository links, the live frontend and backend URLs, and one green *Actions* run link for `terraform`, `backend` and `frontend`. (If a run link is empty, that workflow has no green run yet: go back to step 6.)
+
+Then commit it and send it:
+
+```bash
+git add SUBMISSION.txt
+git commit -m "docs: add submission"
+git push
+```
+
+Send `SUBMISSION.txt` to your instructor: scan the **UPLOAD** QR code on the last slide, or send the file as your instructor tells you. Only do this if you finished the final exercise.
 
 ## Step 10 - CLEAN UP (do it the same day)
 
-The registry costs money every day. When you have sent step 9:
+The registry costs money every day. When you have sent your submission (step 9):
 
 ```bash
 cd ~/rospin/<team>-rospin-infra

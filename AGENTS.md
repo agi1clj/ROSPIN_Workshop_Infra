@@ -6,7 +6,7 @@ Workshop project (ROSPIN Space Talks): Azure infrastructure for the companion Ap
 - `terraform/environments/dev/` the only root module (remote state key `dev.tfstate`). Names and tags live in `locals.tf`.
 - `terraform/modules/<service>/` one small module per service (`container-registry`, `container-apps`): `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`.
 - `bootstrap/bootstrap.sh` one-time setup: creates your Apps repo from the template, Terraform state storage, a managed identity for GitHub Actions with OIDC, roles, GitHub variables.
-- `scripts/cleanup.sh` deliberate teardown. `docs/walkthrough.md` the student tutorial.
+- `scripts/submission.sh` writes `SUBMISSION.txt` from the Terraform outputs and bootstrap settings. `scripts/cleanup.sh` deliberate teardown. `docs/walkthrough.md` the student tutorial.
 
 ## Verify before finishing (no Azure needed)
 - `terraform fmt -check -recursive terraform`
