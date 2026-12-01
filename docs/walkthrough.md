@@ -9,7 +9,7 @@ You take one app through the normal software lifecycle. Every step has a tag:
 | Time | 60 to 75 minutes (about 12 minutes of it is waiting for machines). Install the tools the day before. |
 | You need | GitHub account, Azure for Students subscription, a laptop with 8 GB RAM and 15 GB free disk |
 | Windows | Run every command in **Git Bash** (it comes with Git for Windows). Do not use PowerShell. |
-| Cost | Low. The container registry costs about 4.5 EUR per month, even when nobody uses the app. Container Apps bills per use, with a free grant. **Run the clean-up step the same day you finish.** |
+| Cost | Low. The container registry costs about 4.6 EUR per month (0.15 EUR per day, Azure list price), even when nobody uses the app. Container Apps bills per use, with a free grant. **Run the clean-up step the same day you finish.** |
 
 ## Before you start (do this the day before, about 30 minutes)
 
