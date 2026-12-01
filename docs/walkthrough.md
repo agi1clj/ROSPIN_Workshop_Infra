@@ -36,6 +36,29 @@ terraform version
 
 You must be **Owner** of your Azure subscription. A student subscription gives you this by default.
 
+**The day before, pull the Docker images** (a whole room shares one internet address, and Docker Hub limits anonymous downloads; a free `docker login` raises the limit):
+
+```bash
+docker pull python:3.13-slim
+docker pull node:26-alpine
+docker pull nginxinc/nginx-unprivileged:1.31-alpine
+```
+
+**Docker is optional for the deployment.** Steps 3 and 4 need Docker on your laptop. Steps 5 to 9 do not: GitHub builds the images and runs the tests for you. If Docker does not start after 10 minutes, skip steps 3 and 4 and go to step 5. Your app will still run in Azure.
+
+### Official help if a tool will not install or start
+
+| Problem | Official page |
+|---|---|
+| Install WSL2 on Windows | <https://learn.microsoft.com/windows/wsl/install> |
+| Docker Desktop on Windows, with the WSL2 backend | <https://docs.docker.com/desktop/setup/install/windows-install/> and <https://docs.docker.com/desktop/features/wsl/> |
+| Docker Hub download limits | <https://docs.docker.com/docker-hub/usage/pulls/> |
+| Git for Windows (Git Bash) | <https://gitforwindows.org> |
+| Azure CLI | <https://learn.microsoft.com/cli/azure/install-azure-cli> |
+| GitHub CLI | <https://cli.github.com> |
+| Terraform | <https://developer.hashicorp.com/terraform/install> |
+| Azure for Students | <https://azure.microsoft.com/free/students> |
+
 How to read this guide:
 
 - Type the real value. Do **not** type the `<` and `>` signs. Example: `<team>` becomes `t01`.
@@ -111,6 +134,8 @@ The first build takes 3 to 8 minutes. Docker builds two **images** (backend and 
 
 **Success:** the terminal prints lines from `backend` and `frontend`, and stays busy. Open <http://localhost:3000>: pick a region, look at the map and the NDVI chart. The API documentation is at <http://localhost:8000/docs>.
 
+**Docker not working?** Skip to step 5. GitHub runs the tests and builds the images for you later, and you will see the app in Azure.
+
 Keep this terminal open while you look. Stop with `Ctrl+C`, then run `docker compose down`. If you see "port is already allocated", close the other program that uses port 3000 or 8000.
 
 ## Step 4 - TEST: run the automated tests
@@ -126,7 +151,7 @@ This runs the tests in a clean Python container, so you need no Python on your l
 
 **Success:** the last line says `14 passed`. If a test fails, read the message above it. Do not go on until all tests pass.
 
-GitHub runs the same tests on every push. Deployment runs only from the `main` branch, after the tests pass.
+GitHub runs the same tests on every push. Deployment runs only from the `main` branch, after the tests pass. **No Docker?** Skip this step: the tests run in GitHub Actions when you push.
 
 ## Step 5 - PROVISION: bootstrap Azure (one time)
 
@@ -235,6 +260,8 @@ MSYS_NO_PATHCONV=1 docker compose run --rm -v "$PWD/backend/app:/app/app" backen
 
 (About 1 minute, needs internet.) Without sample data the test fails and CI blocks the deploy: this is the safety net working.
 
+**No Docker?** Change the page title instead. Open `frontend/src/App.tsx`, find `<h1>Rospin NDVI Explorer</h1>`, add your team code after the name, and push. GitHub builds and deploys it.
+
 No AI agent? Open `backend/app/regions.py` in a text editor, copy one `Region(...)` block, and change the id, name and numbers. Then run the command above with your new id.
 
 Check what changed, then push:
@@ -304,7 +331,9 @@ It asks `yes` before each of three steps: delete the app resource group (stops t
 |---|---|---|
 | `command not found: az` (or gh, terraform) | Tool not installed, or old terminal | Install it. Close Git Bash and open a new one. |
 | `Cannot connect to the Docker daemon` or `pipe ... not found` | Docker Desktop is not running | Start Docker Desktop. Wait until it says running. |
-| `port is already allocated` | Another program uses port 3000 or 8000 | Close it, or restart the PC. |
+| `port is already allocated` or `ports are not available` | Another program uses port 3000 or 8000, or Windows reserved it | Close the program, or use other ports: `BACKEND_PORT=8011 API_BASE_URL=http://localhost:8011 docker compose up --build`, then open http://localhost:3000. |
+| `toomanyrequests` when Docker pulls an image | Docker Hub download limit for a shared internet address | Run `docker login` with a free Docker account, or wait a few minutes. |
+| `terraform init` takes many minutes | Antivirus scans the provider file | Wait. Do not stop it. Keep the repos outside OneDrive. |
 | `C:/Program Files/Git/...` inside an error | Git Bash changed a path | Put `MSYS_NO_PATHCONV=1` before the command. |
 | `Permission denied` on `bootstrap.sh` | Script not executable | `chmod +x bootstrap/bootstrap.sh scripts/cleanup.sh` |
 | `Not logged in to Azure` or `GitHub` | Login expired | `az login` or `gh auth login --scopes workflow` |
