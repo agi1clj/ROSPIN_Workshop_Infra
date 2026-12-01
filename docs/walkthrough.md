@@ -65,6 +65,7 @@ How to read this guide:
 
 - Type the real value. Do **not** type the `<` and `>` signs. Example: `<team>` becomes `t01`.
 - Your **team code** is 2 to 5 lowercase letters or digits, starting with a letter (examples: `t01`, `agi`). It is part of every Azure name. One team uses one Azure subscription (one member hosts the app). Every member can still run all steps in their own subscription.
+- **Work in pairs or teams of 3 to 4.** One person hosts the app in their Azure subscription. Everyone uses the shared repositories. Suggested roles: infra owner, app owner, AI lead, tester.
 - `<github-user>` is your GitHub user name.
 - Every step has a **You are here** line. It tells you which folder to be in.
 - Keep both repositories in one parent folder. This guide uses `~/rospin`.
